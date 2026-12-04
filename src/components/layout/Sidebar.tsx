@@ -32,6 +32,7 @@ import {
   ClipboardList,
   Package,
   Wallet,
+  FileBarChart,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -273,6 +274,7 @@ export function Sidebar() {
                 { name: 'CEO To-Do', href: '/ceo/todo', icon: ClipboardList },
                 { name: 'Inventar', href: '/ceo/inventory', icon: Package },
                 { name: 'Byudjet', href: '/ceo/budget', icon: Wallet },
+                { name: 'Hisobot', href: '/ceo/report', icon: FileBarChart },
               ].map((item) => { const Icon = item.icon; const active = pathname === item.href; return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={cn("flex items-center px-3 py-2 rounded-lg text-xs font-medium transition-colors", active ? "bg-amber-500 text-white font-bold shadow-sm" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800")}><Icon className="w-3.5 h-3.5 mr-2" />{item.name}</Link>; })}
             </div>}
           </div>
