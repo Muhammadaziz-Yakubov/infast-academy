@@ -28,6 +28,10 @@ import {
   Layers,
   ShoppingBag,
   Calendar,
+  Crown,
+  ClipboardList,
+  Package,
+  Wallet,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -65,6 +69,7 @@ export function Sidebar() {
   const [marketingOpen, setMarketingOpen] = useState(
     pathname.startsWith('/marketing')
   );
+  const [ceoOpen, setCeoOpen] = useState(pathname.startsWith('/ceo'));
 
   useEffect(() => {
     fetch('/api/auth/me')
@@ -253,6 +258,25 @@ export function Sidebar() {
             </Link>
           );
         })}
+
+        {userSession?.role === 'ADMIN' && (
+          <div className="space-y-1 pt-1">
+            <div className={cn("flex items-center rounded-xl text-xs transition-all duration-150 group", pathname.startsWith('/ceo') ? "bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold" : "text-slate-600 dark:text-slate-300 font-medium hover:bg-black/[0.04] dark:hover:bg-white/[0.06]")}>
+              <Link href="/ceo" onClick={() => setMobileOpen(false)} className="flex flex-1 items-center px-3.5 py-2.5 min-w-0">
+                <Crown className="w-4 h-4 shrink-0 text-amber-500" />
+                {!collapsed && <span className="ml-3 truncate tracking-tight">CEO Panel 👑</span>}
+              </Link>
+              {!collapsed && <button aria-label="CEO Panel menyusini ochish" onClick={() => setCeoOpen(!ceoOpen)} className="px-3 py-2.5"><ChevronDown className={cn("w-3.5 h-3.5 text-slate-400 transition-transform", ceoOpen && "rotate-180")} /></button>}
+            </div>
+            {!collapsed && ceoOpen && <div className="ml-3 pl-3 border-l border-slate-200 dark:border-slate-800 space-y-1 pt-1">
+              {[
+                { name: 'CEO To-Do', href: '/ceo/todo', icon: ClipboardList },
+                { name: 'Inventar', href: '/ceo/inventory', icon: Package },
+                { name: 'Byudjet', href: '/ceo/budget', icon: Wallet },
+              ].map((item) => { const Icon = item.icon; const active = pathname === item.href; return <Link key={item.href} href={item.href} onClick={() => setMobileOpen(false)} className={cn("flex items-center px-3 py-2 rounded-lg text-xs font-medium transition-colors", active ? "bg-amber-500 text-white font-bold shadow-sm" : "text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800")}><Icon className="w-3.5 h-3.5 mr-2" />{item.name}</Link>; })}
+            </div>}
+          </div>
+        )}
       </div>
 
       {/* Admin Profile Footer */}

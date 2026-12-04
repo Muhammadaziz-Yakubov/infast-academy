@@ -1,0 +1,4 @@
+import mongoose, { Schema, Document, Model } from 'mongoose';
+export interface ICeoFine extends Document { taskId: mongoose.Types.ObjectId; amount: number; status: 'OUTSTANDING' | 'PAID'; generatedAt: Date; paidAt?: Date; transactionId?: mongoose.Types.ObjectId; }
+const CeoFineSchema = new Schema<ICeoFine>({ taskId: { type: Schema.Types.ObjectId, ref: 'CeoTask', required: true, unique: true }, amount: { type: Number, required: true, default: 20000 }, status: { type: String, enum: ['OUTSTANDING', 'PAID'], default: 'OUTSTANDING', index: true }, generatedAt: { type: Date, default: Date.now }, paidAt: Date, transactionId: { type: Schema.Types.ObjectId, ref: 'BudgetTransaction' } }, { timestamps: true });
+export const CeoFine: Model<ICeoFine> = mongoose.models.CeoFine || mongoose.model<ICeoFine>('CeoFine', CeoFineSchema);

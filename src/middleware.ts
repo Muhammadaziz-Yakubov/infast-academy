@@ -21,6 +21,7 @@ const PROTECTED_PAGE_PREFIXES = [
   '/shop',
   '/events',
   '/graduates',
+  '/ceo',
 ];
 
 const PROTECTED_API_PREFIXES = [
@@ -42,6 +43,7 @@ const PROTECTED_API_PREFIXES = [
   '/api/admin',
   '/api/graduates',
   '/api/lessons',
+  '/api/ceo',
 ];
 
 const CORS_HEADERS = {
@@ -63,6 +65,16 @@ async function isValidToken(token: string | undefined): Promise<boolean> {
   }
 }
 
+async function getTokenClaims(token: string | undefined): Promise<Record<string, unknown> | null> {
+  if (!token) return null;
+  try {
+    const secretKey = process.env.AUTH_SECRET;
+    if (!secretKey) return null;
+    const { payload } = await jwtVerify(token, new TextEncoder().encode(secretKey));
+    return payload as Record<string, unknown>;
+  } catch { return null; }
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -79,6 +91,20 @@ export async function middleware(request: NextRequest) {
 
   const token = request.cookies.get('infast_session')?.value;
   const studentToken = request.cookies.get('infast_student_session')?.value;
+
+  // CEO routes are restricted to the existing ADMIN/Owner identity.
+  if (pathname === '/ceo' || pathname.startsWith('/ceo/') || pathname === '/api/ceo' || pathname.startsWith('/api/ceo/')) {
+    const claims = await getTokenClaims(token);
+    if (!claims) {
+      if (pathname.startsWith('/api/')) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+      return NextResponse.redirect(new URL('/login', request.url));
+    }
+    if (claims.role !== 'ADMIN') {
+      if (pathname.startsWith('/api/')) return NextResponse.json({ error: 'CEO Panel faqat Owner/CEO uchun' }, { status: 403 });
+      return NextResponse.redirect(new URL('/dashboard', request.url));
+    }
+    return NextResponse.next();
+  }
 
   // Protect Student Web Portal pages
   if (pathname === '/student' || pathname.startsWith('/student/')) {
@@ -158,6 +184,7 @@ export const config = {
     '/shop/:path*',
     '/events/:path*',
     '/graduates/:path*',
+    '/ceo/:path*',
     '/api/branches/:path*',
     '/api/marketing/:path*',
     '/api/students/:path*',
@@ -176,6 +203,7 @@ export const config = {
     '/api/admin/:path*',
     '/api/graduates/:path*',
     '/api/lessons/:path*',
+    '/api/ceo/:path*',
     '/api/student/:path*',
     '/api/auth/student-login',
   ],

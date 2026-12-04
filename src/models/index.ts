@@ -27,6 +27,11 @@ import './Lesson';
 import './StudentProgress';
 import './StudentActivity';
 import './RateLimit';
+import './CeoTask';
+import './CeoFine';
+import './InventoryItem';
+import './BudgetTransaction';
+import './CeoActivity';
 
 export { Course } from './Course';
 export { Group } from './Group';
@@ -57,4 +62,9 @@ export { Lesson } from './Lesson';
 export { StudentProgress } from './StudentProgress';
 export { StudentActivity } from './StudentActivity';
 export { RateLimit } from './RateLimit';
+export { CeoTask } from './CeoTask';
+export { CeoFine } from './CeoFine';
+export { InventoryItem } from './InventoryItem';
+export { BudgetTransaction } from './BudgetTransaction';
+export { CeoActivity } from './CeoActivity';
 
