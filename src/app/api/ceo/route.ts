@@ -5,7 +5,6 @@ import { requireCeo } from '@/lib/ceo-auth';
 import { CeoTask, CeoFine, InventoryItem, BudgetTransaction, CeoActivity } from '@/models';
 
 export const dynamic = 'force-dynamic';
-const FINE_AMOUNT = 20000;
 const INCOME_CATEGORIES = ['Other income', 'Additional income'];
 const EXPENSE_CATEGORIES = ['Rent', 'Utilities', 'Internet', 'Advertising', 'Repairs', 'Equipment purchases', 'Other expenses'];
 const dateValue = (v: unknown) => v ? new Date(String(v)) : undefined;
